@@ -57,6 +57,6 @@
 
 <div class="flex justify-center">
     {# TODO DONE: Link to see all of the current user's reviews. #}
-    <a class="my-5 mr-5 ml-0 navlink" href="{{ url_for('movies.user_detail', username=current_user.username) }}">Your reviews</a>
+    <a class="my-5 mr-5 ml-0 navlink" href="{{ url_for('quiz.user_detail', username=current_user.username) }}">Your person</a>
 </div>
 {% endblock %}

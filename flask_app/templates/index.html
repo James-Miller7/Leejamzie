@@ -1,2 +1,5 @@
 {% extends "header.html" %}
-{% block content %}<h1 class="text-2xl text-center">Home</h1>{% endblock %}
+{% block content %}
+  <h1 class="text-2xl text-center">Take the quiz!</h1>
+  <a class="navlink" href="{{ url_for('quiz.quiz') }}">Start the quiz</a>
+{% endblock %}

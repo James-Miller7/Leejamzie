@@ -1,5 +1,5 @@
 import base64
-from flask import Blueprint, render_template, request, flash
+from flask import Blueprint, render_template, request, flash, redirect, url_for, session
 from flask_login import login_required
 from ..models import User, Review
 from ..quiz_data import QUESTIONS, DISPLAY_NAMES, score_answers
@@ -23,14 +23,19 @@ def user_detail(username):
                            reviews=Review.objects(commenter=user), image=image)
 
 @quiz_bp.route("/quiz", methods=["GET", "POST"])
+@quiz_bp.route("/quiz/<int:num>", methods=["GET", "POST"])
 @login_required
-def quiz():
+def quiz(num=1):
+    questions = QUESTIONS[num - 1:num]
     if request.method == "POST":
-        answers = {q["id"]: request.form.get(q["id"]) for q in QUESTIONS}
+        answers = {q["id"]: request.form.get(q["id"]) for q in questions}
         if None in answers.values():
             flash("Please answer every question.")
-            return render_template("quiz.html", questions=QUESTIONS, selected=answers)
-        winner, scores = score_answers(answers)
+            return render_template("quiz.html", questions=questions, selected=answers)
+        session["answers"] = session.get("answers", {}) | answers
+        if num < len(QUESTIONS):
+            return redirect(url_for("quiz.quiz", num=num + 1))
+        winner, scores = score_answers(session["answers"])
         return render_template("result.html", winner=DISPLAY_NAMES[winner],
                                scores=scores, names=DISPLAY_NAMES)
-    return render_template("quiz.html", questions=QUESTIONS, selected={})
+    return render_template("quiz.html", questions=questions, selected={})

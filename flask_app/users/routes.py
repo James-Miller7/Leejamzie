@@ -70,9 +70,9 @@ def account():
         if update_profile_pic_form.submit_picture.data and update_profile_pic_form.validate():
             image = update_profile_pic_form.picture.data
             if current_user.profile_pic.get():
-                current_user.profile_pic.put(image, content_type=image.content_type)
-            else:
                 current_user.profile_pic.replace(image, content_type=image.content_type)
+            else:
+                current_user.profile_pic.put(image, content_type=image.content_type)
             current_user.save()
             return redirect(url_for("users.account"))
 

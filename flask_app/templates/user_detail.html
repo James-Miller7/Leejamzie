@@ -8,19 +8,10 @@
     {# User's Profile Picture #}
     <img class="rounded-2xl" src="data:image/png;base64,{{image}}" alt="image">
     {# TODOne: Indicate which user's reviews we're looking at #}
-    <h2>Reviews by {{ username }}</h2>
+    <h2> {{ username }} is most like </h2>
 </div>
 <div class="container mx-auto w-full md:w-2/3 lg:w-1/3">
-    {# TODOne: Show all reviews made by the user #}
-    {% for review in reviews %}
-        <li class="review flex gap-2">
-            <div class="w-full">
-                <p class="review-content">{{ review.movie_title }}</p>
-                <span class="review-date">{{ review.date }}</span>
-                <p class="review-content">{{ review.content }}</p>
-            </div>
-        </li>
-      {% endfor %}
-
+    {{ winner }}
 </div>
+<a class="navlink" href="{{ url_for('quiz.index') }}">Back to home</a>
 {% endblock %}

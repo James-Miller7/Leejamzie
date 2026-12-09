@@ -59,4 +59,5 @@
     {# TODO DONE: Link to see all of the current user's reviews. #}
     <a class="my-5 mr-5 ml-0 navlink" href="{{ url_for('quiz.user_detail', username=current_user.username) }}">Your person</a>
 </div>
+<a class="navlink" href="{{ url_for('quiz.index') }}">Back to home</a>
 {% endblock %}

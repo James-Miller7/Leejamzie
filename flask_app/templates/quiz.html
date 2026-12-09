@@ -4,7 +4,7 @@
   <h2 class="text-2xl font-bold text-center my-4">Which one of us are you?</h2>
 
   {% for message in get_flashed_messages() %}
-    <div class="error" role="alert">{{ message }}</div>
+    <div class="text-red-600" role="alert">{{ message }}</div>
   {% endfor %}
 
   <form method="POST" action="">
@@ -12,11 +12,13 @@
       <fieldset class="my-6">
         <legend class="font-bold">{{ loop.index }}. {{ q.text }}</legend>
         {% for text, points in q.options %}
-          <label class="block">
+          <div class="block w-full my-2">
+            <label>
             <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}"
-                   {% if selected.get(q.id) == loop.index0|string %}checked{% endif %}>
+                    {% if selected.get(q.id) == loop.index0|string %}checked{% endif %}>
             {{ text }}
-          </label>
+            </label>
+        </div>
         {% endfor %}
       </fieldset>
     {% endfor %}

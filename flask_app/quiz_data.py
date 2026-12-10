@@ -75,7 +75,7 @@ QUESTIONS = [
             ("\"Any job openings at xAI?\"", {"L": 1}),
             ("\"Stay out of politics buddy\"", {"M": 1}),
             ("\"Can you spot me really quick\"", {"J": 1}),
-            ("Ignoring him", {"M":2})
+            ("Ignoring him", {"M":2, "L":2})
         ],
     },
     {
@@ -99,16 +99,15 @@ QUESTIONS = [
             ("You're too tired, you just stay in bed", {"M": -1, "J": -1}),
         ],
     },
-
     {
         "id": "q10",
         "text": "You get dragged out and end up in the past in an undisclosed era and location. You then run into the love of your life in a very classic, meet cute way. What do you do?",
         "options": [
             ("Stay closed off, you are too scared to open up, what if they reject you", {"M": 1, "L": 1}),
             ("Give up the life you had to stay with them forever", {"M": -1, "L": -1, "J": -1}),
-            ("Jack and Annie warn you there may be risks, but you take them back with you to the present", {"J": 1}),
-        ],
-    },
+            ("Jack and Annie warn you there may be risks, but you take them back with you to the present", {"J": 1})
+        ]
+    }
 ]
 
 NET_SCORES = {m: sum(pts.get(m, 0) for q in QUESTIONS for _, pts in q["options"])
@@ -126,4 +125,11 @@ def score_answers(answers):
     # divide each score by the net score to try to even out the possibility of getting someone
     scaled = {m: tally[m] / NET_SCORES[m] for m in MEMBERS}
     winner = max(scaled, key=scaled.get)
-    return winner, scaled
+    return winner, scaled, result_blurbs[winner]
+
+
+result_blurbs = {
+    "L": "You are Leeann! Yay! You are very creative and enjoy the artistic side of life. Your friends would describe you as adventurous and wanting to experience new things. You are pretty smart, but struggle to stay focused in an academic setting sometimes, not because you can’t, but because it doesn’t excite you. You may put up a cold and mysterious front, but your close friends know that inside is a soft teddy bear that cares about the people around you very much! You push everyone around you to succeed, even if they’re scared. You hate small talk and would much rather prefer conversations with depth and the deeper topics life has to offer.",
+    "M": "Congratulations! You got Mackenzie! You have great whimsy in life. You love chatting and even if you don’t realize it, you’re the life of the party. People love talking to you and you are always very bubbly, making those around you feel comfortable. You work extremely hard, dedicated to every task you put your mind to. You are dependable and in group projects, you end up doing the most work (including this one). In friendship dynamics you are the mom of the group, making sure the apartment is clean, checking in on all of your friends, and helping your friends through hard times. You keep your relationships close to your heart and give them your all. You tend to be a bit of a perfectionist; make sure to lighten up on yourself sometimes, as you expect a lot from yourself and don’t give yourself enough credit. You are an enjoyer of the arts. You might know how to play instruments such as the guitar and serenade your roommates to sleep.",
+    "J": "You are most like James! You are a consistent and dependable friend. You have a great sense of care for others, always helping out where you can. If a cat was stuck on a tree and you walked past it, you would probably go and help save it. Because you value these connections so much, you love to meet new people and could talk for hours. You’re always the one to speak up in a silent class and highlight the opinions of others. Just make sure you don’t forget about your own needs in the process. You approach problems head on and aren’t afraid to take risks for what you want. You love the gym and food and also One Piece, usually in that order." 
+}

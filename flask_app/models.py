@@ -14,6 +14,7 @@ class User(db.Document, UserMixin):
     email = db.StringField(required=True, unique=True)
     password = db.StringField(required=True)    # make sure to only store slow hashed passwords
     profile_pic = db.ImageField()
+    quiz_winner = db.StringField()
 
     # Returns unique string identifying our object
     def get_id(self):

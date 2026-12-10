@@ -75,6 +75,7 @@ QUESTIONS = [
             ("\"Any job openings at xAI?\"", {"L": 1}),
             ("\"Stay out of politics buddy\"", {"M": 1}),
             ("\"Can you spot me really quick\"", {"J": 1}),
+            ("Ignoring him", {"M":2, "L":2})
         ],
     },
     {

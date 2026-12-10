@@ -75,7 +75,7 @@ QUESTIONS = [
             ("\"Any job openings at xAI?\"", {"L": 1}),
             ("\"Stay out of politics buddy\"", {"M": 1}),
             ("\"Can you spot me really quick\"", {"J": 1}),
-            ("Ignoring him", {"M":2, "L":2})
+            ("Ignoring him", {"M":2})
         ],
     },
     {
@@ -97,6 +97,16 @@ QUESTIONS = [
             ("Ancient Rome, it seems cool", {"M": 1, "L": 1, "J": 1}),
             ("The moon landing, you have suspicions it was fake", {"M": 1, "J": -1, "L": -1}),
             ("You're too tired, you just stay in bed", {"M": -1, "J": -1}),
+        ],
+    },
+
+    {
+        "id": "q10",
+        "text": "You get dragged out and end up in the past in an undisclosed era and location. You then run into the love of your life in a very classic, meet cute way. What do you do?",
+        "options": [
+            ("Stay closed off, you are too scared to open up, what if they reject you", {"M": 1, "L": 1}),
+            ("Give up the life you had to stay with them forever", {"M": -1, "L": -1, "J": -1}),
+            ("Jack and Annie warn you there may be risks, but you take them back with you to the present", {"J": 1}),
         ],
     },
 ]

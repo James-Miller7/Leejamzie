@@ -3,6 +3,11 @@
 <div class="container mx-auto w-full md:w-2/3 lg:w-1/3 text-center">
   <h2 class="text-2xl font-bold my-4">You are most like {{ winner }}!</h2>
   <p class="text-2xl">{{ blurb }}</p>
+  {% if chart %}
+  <div class="my-6">
+    <img class="mx-auto w-full" src="data:image/png;base64,{{ chart }}" alt="Relative match scores">
+  </div>
+  {% endif %}
   <a class="navlink" href="{{ url_for('quiz.quiz') }}">Retake the quiz</a>
 </div>
 {% endblock %}

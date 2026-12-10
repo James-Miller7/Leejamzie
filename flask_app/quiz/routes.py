@@ -1,10 +1,42 @@
 import base64
+from io import BytesIO
+
+import matplotlib
+
+matplotlib.use("Agg")
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_agg import FigureCanvasAgg
 from flask import Blueprint, render_template, request, flash, redirect, url_for, session
 from flask_login import current_user, login_required
 from ..models import User, Review
 from ..quiz_data import QUESTIONS, DISPLAY_NAMES, score_answers
 
 quiz_bp = Blueprint("quiz", __name__)
+
+
+def make_score_chart(scores, names):
+    adjusted = {member: score - min(scores.values()) for member, score in scores.items()}
+    total = sum(adjusted.values())
+    percentages = {
+        member: round((value / total) * 100) if total else 0
+        for member, value in adjusted.items()
+    }
+
+    figure = Figure(figsize=(6, 3))
+    axis = figure.subplots()
+    labels = [names[member] for member in scores]
+    values = [percentages[member] for member in scores]
+    bars = axis.barh(labels, values, color=["#60a5fa", "#34d399", "#f59e0b"])
+    axis.set_xlim(0, 100)
+    axis.set_xlabel("Relative match")
+    axis.set_title("How much you match each member")
+    axis.bar_label(bars, fmt="%.0f%%", padding=3)
+    figure.tight_layout()
+
+    canvas = FigureCanvasAgg(figure)
+    buffer = BytesIO()
+    canvas.print_png(buffer)
+    return base64.b64encode(buffer.getvalue()).decode()
 
 @quiz_bp.route("/")
 def index():
@@ -40,6 +72,8 @@ def quiz(num=1):
         winner, scores, blurb = score_answers(session["answers"])
         current_user.quiz_winner = winner
         current_user.save()
+        chart = make_score_chart(scores, DISPLAY_NAMES)
         return render_template("result.html", winner=DISPLAY_NAMES[winner],
-                               scores=scores, names=DISPLAY_NAMES, blurb=blurb)
+                               scores=scores, names=DISPLAY_NAMES, blurb=blurb,
+                               chart=chart)
     return render_template("quiz.html", questions=questions, selected={})

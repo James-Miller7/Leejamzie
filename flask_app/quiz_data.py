@@ -113,7 +113,8 @@ QUESTIONS = [
 NET_SCORES = {m: sum(pts.get(m, 0) for q in QUESTIONS for _, pts in q["options"])
        for m in MEMBERS}
 
-def score_answers(answers):
+
+def tally_answers(answers):
     tally = {m: 0 for m in MEMBERS}
     for q in QUESTIONS:
         choice = answers.get(q["id"])
@@ -122,10 +123,29 @@ def score_answers(answers):
         _, points = q["options"][int(choice)]
         for member, score in points.items():
             tally[member] += score
+    return tally
+
+
+def match_percentages(tally):
+    maximums = {
+        member: sum(
+            max(points.get(member, 0) for _, points in question["options"])
+            for question in QUESTIONS
+        )
+        for member in MEMBERS
+    }
+    return {
+        member: (tally[member] / maximums[member] * 100) if maximums[member] else 0
+        for member in MEMBERS
+    }
+
+
+def score_answers(answers):
+    tally = tally_answers(answers)
     # divide each score by the net score to try to even out the possibility of getting someone
     scaled = {m: tally[m] / NET_SCORES[m] for m in MEMBERS}
     winner = max(scaled, key=scaled.get)
-    return winner, scaled, result_blurbs[winner]
+    return winner, scaled, result_blurbs[winner], match_percentages(tally)
 
 
 result_blurbs = {

@@ -14,22 +14,15 @@ from ..quiz_data import QUESTIONS, DISPLAY_NAMES, score_answers
 quiz_bp = Blueprint("quiz", __name__)
 
 
-def make_score_chart(scores, names):
-    adjusted = {member: score - min(scores.values()) for member, score in scores.items()}
-    total = sum(adjusted.values())
-    percentages = {
-        member: round((value / total) * 100) if total else 0
-        for member, value in adjusted.items()
-    }
-
+def make_score_chart(percentages, names):
     figure = Figure(figsize=(6, 3))
     axis = figure.subplots()
-    labels = [names[member] for member in scores]
-    values = [percentages[member] for member in scores]
+    labels = [names[member] for member in percentages]
+    values = [percentages[member] for member in percentages]
     bars = axis.barh(labels, values, color=["#60a5fa", "#34d399", "#f59e0b"])
-    axis.set_xlim(0, 100)
-    axis.set_xlabel("Relative match")
-    axis.set_title("How much you match each member")
+    axis.set_xlim(min(0, min(values)), 100)
+    axis.set_xlabel("Percentage of possible points")
+    axis.set_title("How much you are like each of us!!")
     axis.bar_label(bars, fmt="%.0f%%", padding=3)
     figure.tight_layout()
 
@@ -69,10 +62,10 @@ def quiz(num=1):
         session["answers"] = session.get("answers", {}) | answers
         if num < len(QUESTIONS):
             return redirect(url_for("quiz.quiz", num=num + 1))
-        winner, scores, blurb = score_answers(session["answers"])
+        winner, scores, blurb, percentages = score_answers(session["answers"])
         current_user.quiz_winner = winner
         current_user.save()
-        chart = make_score_chart(scores, DISPLAY_NAMES)
+        chart = make_score_chart(percentages, DISPLAY_NAMES)
         return render_template("result.html", winner=DISPLAY_NAMES[winner],
                                scores=scores, names=DISPLAY_NAMES, blurb=blurb,
                                chart=chart)

@@ -23,7 +23,7 @@
         {{ form.csrf_token }}
         <div class="form-group review-input">
             {{ form.username.label }}
-            {{ form.username(class="form-content") }}
+            {{ form.username(class="form-content border border-stone-300 rounded-lg px-3 py-2 w-full mt-1") }}
             {% if form.username.errors %}
             <div class="error" role="alert">
                 {% for error in form.username.errors %}
@@ -34,7 +34,7 @@
         </div>
         <div class="form-group review-input">
             {{ form.password.label }}
-            {{ form.password(class="form-content") }}
+            {{ form.password(class="form-content border border-stone-300 rounded-lg px-3 py-2 w-full mt-1") }}
             {% if form.password.errors %}
             <div class="error" role="alert">
                 {% for error in form.password.errors %}
@@ -47,4 +47,5 @@
     </form>
 
 </div>
+<a class="block w-fit mx-auto my-3 py-4 px-6 rounded-full text-white font-bold bg-stone-500 hover:bg-stone-600" href="{{ url_for('quiz.index') }}">Back to home</a>
 {% endblock %}

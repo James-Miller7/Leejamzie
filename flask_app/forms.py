@@ -62,7 +62,7 @@ class LoginForm(FlaskForm):
 # TODONE: implement
 class UpdateUsernameForm(FlaskForm):
     username = StringField(
-            "Username", validators=[InputRequired(), Length(min=1, max=40)]
+            "New Username", validators=[InputRequired(), Length(min=1, max=40)]
         )
     # username = None
     submit_username = SubmitField("Change Username")
@@ -76,7 +76,7 @@ class UpdateUsernameForm(FlaskForm):
 # TODONE: implement
 class UpdateProfilePicForm(FlaskForm):
     picture = FileField(
-            "Picture", validators=[FileRequired(), FileAllowed(["jpg", "png"])]
+            "Upload a JPG or PNG", validators=[FileRequired(), FileAllowed(["jpg", "png"])]
         )
     submit_picture = SubmitField("Change Picture")
 ""

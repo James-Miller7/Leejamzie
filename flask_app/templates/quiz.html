@@ -32,6 +32,58 @@
     color: black;
   }
 
+  body:has(.q5) {
+    background-image: url("{{ url_for('static', filename='quiz5.jpg')}}");
+    background-size: cover;
+    background-position: bottom;
+    background-attachment: fixed;
+    color: black;
+  }
+
+  body:has(.q6) {
+    background-image: url("{{ url_for('static', filename='quiz6.webp')}}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: black;
+  }
+
+  body:has(.q7) {
+    background-image: url("{{ url_for('static', filename='quiz7.webp')}}");
+    background-color: #2152d6;
+    background-size: 40%;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-attachment: fixed;
+    color: black;
+  }
+
+  body:has(.q8) {
+    background-image: url("{{ url_for('static', filename='quiz8.png')}}");
+    background-color: white;
+    background-size: 40%;
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-attachment: fixed;
+    color: black;
+  }
+
+  body:has(.q9) {
+    background-image: url("{{ url_for('static', filename='quiz9.jpg')}}");
+    background-size: cover;
+    background-position: right;
+    background-attachment: fixed;
+    color: black;
+  }
+
+  body:has(.q10) {
+    background-image: url("{{ url_for('static', filename='quiz10.webp')}}");
+    background-size: cover;
+    background-position: left;
+    background-attachment: fixed;
+    color: black;
+  }
+
 
   body:has(.q1) h2 {
     font-family: "Comic Sans MS", cursive;
@@ -77,6 +129,45 @@
     color: hotpink;
     animation: spin 4s linear infinite;
   }
+
+  body:has(.q6) h2 {
+    font-family: Arial, sans-serif;
+    background: silver;
+    color: black;
+    border: 4px outset white;
+  }
+
+  body:has(.q7) h2 {
+    font-family: Impact, sans-serif;
+    background: yellow;
+    color: black;
+    border: 6px dashed black;
+    animation: wobble 1s ease-in-out infinite;
+  }
+  @keyframes wobble { 50% { transform: rotate(-2deg); } }
+
+  body:has(.q8) h2 {
+    font-family: "Comic Sans MS", cursive;
+    color: green;
+    animation: rainbow 2s linear infinite;
+  }
+  @keyframes rainbow { to { filter: hue-rotate(360deg); } }
+
+  body:has(.q9) h2 {
+    font-family: "Times New Roman", serif;
+    color: blue;
+    text-decoration: underline;
+    background: white;
+  }
+
+  body:has(.q10) h2 {
+    font-family: "Brush Script MT", cursive;
+    font-size: 3rem;
+    color: deeppink;
+    text-shadow: 2px 2px 0 white, 4px 4px 0 hotpink;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat { 50% { transform: scale(1.05); } }
 
 </style>
 <div class="container mx-auto w-full md:w-2/3 lg:w-1/2 my-8">

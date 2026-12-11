@@ -6,6 +6,7 @@ from .. import bcrypt
 from werkzeug.utils import secure_filename
 from ..forms import RegistrationForm, LoginForm, UpdateUsernameForm, UpdateProfilePicForm
 from ..models import User
+from ..quiz_data import DISPLAY_NAMES
 
 users = Blueprint("users", __name__)
 
@@ -87,4 +88,5 @@ def account():
         update_username_form=update_username_form,
         update_profile_pic_form=update_profile_pic_form,
         image=profile_pic,
+        winner=DISPLAY_NAMES.get(current_user.quiz_winner),
     )

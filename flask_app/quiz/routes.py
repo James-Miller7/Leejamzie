@@ -20,8 +20,8 @@ def make_score_chart(percentages, names):
     labels = [names[member] for member in percentages]
     values = [percentages[member] for member in percentages]
     bars = axis.barh(labels, values, color=["#60a5fa", "#34d399", "#f59e0b"])
-    axis.set_xlim(min(0, min(values)), 100)
-    axis.set_xlabel("Percentage of possible points")
+    axis.set_xlim(min(0, min(values)), max(100, max(values)))
+    axis.set_xlabel("Weighted score (%)")
     axis.set_title("How much you are like each of us!!")
     axis.bar_label(bars, fmt="%.0f%%", padding=3)
     figure.tight_layout()
@@ -54,6 +54,10 @@ def user_detail(username):
 @login_required
 def quiz(num=1):
     questions = QUESTIONS[num - 1:num]
+    if num == 1 and request.method == "GET":
+        session["answers"] = {}
+    if len(session.get("answers", {})) < num - 1:
+        return redirect(url_for("quiz.quiz", num=len(session.get("answers", {})) + 1))
     if request.method == "POST":
         answers = {q["id"]: request.form.get(q["id"]) for q in questions}
         if None in answers.values():
@@ -65,7 +69,7 @@ def quiz(num=1):
         winner, scores, blurb, percentages = score_answers(session["answers"])
         current_user.quiz_winner = winner
         current_user.save()
-        chart = make_score_chart(percentages, DISPLAY_NAMES)
+        chart = make_score_chart({m: max(0, s * 100) for m, s in scores.items()}, DISPLAY_NAMES)
         return render_template("result.html", winner=DISPLAY_NAMES[winner],
                                scores=scores, names=DISPLAY_NAMES, blurb=blurb,
                                chart=chart)
